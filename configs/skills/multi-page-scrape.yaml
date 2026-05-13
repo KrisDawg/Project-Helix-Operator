@@ -1,0 +1,24 @@
+name: multi-page-scrape
+description: Visit multiple pages in sequence, read a heading from each, and take a final screenshot.
+variables:
+  - url_1
+  - url_2
+steps:
+  - index: 0
+    description: "navigate to {{url_1}}"
+    risk_level: low
+  - index: 1
+    description: "read heading from page"
+    risk_level: low
+  - index: 2
+    description: "take screenshot of page"
+    risk_level: low
+  - index: 3
+    description: "navigate to {{url_2}}"
+    risk_level: low
+  - index: 4
+    description: "read heading from page"
+    risk_level: low
+  - index: 5
+    description: "take screenshot of page"
+    risk_level: low

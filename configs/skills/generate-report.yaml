@@ -1,0 +1,13 @@
+name: generate-report
+description: Generate and review the operator's weekly metrics report.
+variables: []
+steps:
+  - index: 0
+    description: "collect current metrics snapshot"
+    risk_level: low
+  - index: 1
+    description: "generate weekly operator report"
+    risk_level: low
+  - index: 2
+    description: "review memory-usefulness summary and recommendation"
+    risk_level: low

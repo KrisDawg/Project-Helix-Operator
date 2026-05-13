@@ -1,0 +1,29 @@
+# Helix rate-limit configuration
+# Copy and edit as needed.  Per-domain entries override the env-var defaults.
+# Changes take effect after restarting the operator (or calling limiter.reload()).
+
+# Global cap across ALL domains combined
+global:
+  max_requests: 300
+  window_seconds: 60
+
+# Per-domain overrides (subdomain suffix-matching is supported)
+domains:
+  # External services — conservative caps
+  api.openai.com:
+    max_requests: 60
+    window_seconds: 60
+
+  # General browsing — standard cap
+  example.com:
+    max_requests: 30
+    window_seconds: 60
+
+  # Local / test domains — generous cap
+  localhost:
+    max_requests: 1000
+    window_seconds: 60
+
+  127.0.0.1:
+    max_requests: 1000
+    window_seconds: 60

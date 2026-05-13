@@ -1,0 +1,7 @@
+[
+  {"index": 0, "description": "navigate to https://example.com", "risk_level": "low"},
+  {"index": 1, "description": "read heading from page", "risk_level": "low"},
+  {"index": 2, "description": "navigate to https://example.com/about", "risk_level": "low"},
+  {"index": 3, "description": "read heading from page", "risk_level": "low"},
+  {"index": 4, "description": "take screenshot of page", "risk_level": "low"}
+]

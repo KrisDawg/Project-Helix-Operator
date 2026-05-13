@@ -1,0 +1,34 @@
+# Helix circuit breaker configuration
+# Copy and edit as needed.  Per-domain entries override the env-var defaults.
+# Changes take effect after restarting the operator (or calling breaker.reload()).
+
+# Global defaults applied to every domain not listed below
+global:
+  failure_threshold: 5          # consecutive failures before tripping OPEN
+  recovery_timeout_seconds: 60  # seconds before attempting a probe (HALF_OPEN)
+  half_open_max_calls: 1        # probe requests allowed before decision
+
+# Per-domain overrides (subdomain suffix-matching is supported)
+domains:
+  # External APIs — trip quickly, recover slowly
+  api.openai.com:
+    failure_threshold: 3
+    recovery_timeout_seconds: 30
+    half_open_max_calls: 1
+
+  # General websites — standard thresholds
+  example.com:
+    failure_threshold: 5
+    recovery_timeout_seconds: 60
+    half_open_max_calls: 1
+
+  # Local / test — generous (barely trips in tests)
+  localhost:
+    failure_threshold: 50
+    recovery_timeout_seconds: 5
+    half_open_max_calls: 5
+
+  127.0.0.1:
+    failure_threshold: 50
+    recovery_timeout_seconds: 5
+    half_open_max_calls: 5

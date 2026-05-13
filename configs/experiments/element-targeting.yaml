@@ -1,0 +1,7 @@
+name: element-targeting
+question: Which element targeting approach is most stable across UI changes?
+variants:
+  - dom-selectors-only
+  - accessibility-tree-first
+  - vision-ocr-fallback
+metric: task success rate across 20 UI variations

@@ -1,0 +1,7 @@
+name: approval-friction
+question: What checkpoint strategy balances speed and safety?
+variants:
+  - approve-all-medium-and-high
+  - approve-only-high
+  - adaptive-approvals-by-domain
+metric: operator time cost and risk event rate

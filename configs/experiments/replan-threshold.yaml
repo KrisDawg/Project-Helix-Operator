@@ -1,0 +1,7 @@
+name: replan-threshold
+question: When should the planner replan instead of retry?
+variants:
+  - replan-after-first-failure
+  - replan-after-second-failure
+  - confidence-based-trigger
+metric: completion time and failure count

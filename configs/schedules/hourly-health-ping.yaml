@@ -1,0 +1,10 @@
+# Scheduled skill: hourly health ping.
+# Fires a TEST_PING notification every hour so operators can verify the
+# alerting pipeline is alive.
+name: hourly-health-ping
+skill: open-url-screenshot
+enabled: false           # disabled by default; set enabled: true to activate
+interval_seconds: 3600   # every 60 minutes
+variables:
+  url: "https://example.com"
+description: "Periodic health-check ping. Enable to verify executor + notifier pipeline."

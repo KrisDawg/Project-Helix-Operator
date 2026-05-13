@@ -1,0 +1,29 @@
+# Helix request deduplicator configuration
+# Copy and edit as needed.  Patterns override the default TTL.
+# Changes take effect after restarting the operator (or calling dedup.reload()).
+
+# Global default TTL for all objectives not listed below (in seconds)
+default_ttl_seconds: 3600
+
+# Per-objective-pattern overrides (case-insensitive prefix matching)
+objectives:
+  # Quick, repeatable queries
+  "fetch weather":
+    ttl_seconds: 300
+
+  "check email":
+    ttl_seconds: 300
+
+  # Network operations — longer TTL to prevent redundant work
+  "send email":
+    ttl_seconds: 600
+
+  "upload file":
+    ttl_seconds: 600
+
+  # One-time or rare operations — very long TTL
+  "provision account":
+    ttl_seconds: 7200
+
+  "deploy application":
+    ttl_seconds: 7200

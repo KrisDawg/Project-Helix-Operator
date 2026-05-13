@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "type": "command",
+        "windows": "python .github\\hooks\\scripts\\inject_continuation.py",
+        "command": "python .github/hooks/scripts/inject_continuation.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

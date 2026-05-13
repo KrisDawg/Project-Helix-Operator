@@ -1,0 +1,14 @@
+name: open-url-screenshot
+description: Navigate to a URL, optionally read a heading, and take a screenshot.
+variables:
+  - url
+steps:
+  - index: 0
+    description: "navigate to {{url}}"
+    risk_level: low
+  - index: 1
+    description: "read heading from page"
+    risk_level: low
+  - index: 2
+    description: "take screenshot of page"
+    risk_level: low

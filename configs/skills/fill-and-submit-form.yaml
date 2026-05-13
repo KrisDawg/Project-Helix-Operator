@@ -1,0 +1,19 @@
+name: fill-and-submit-form
+description: Navigate to a form page, fill named fields, verify result, and screenshot.
+variables:
+  - url
+  - name_value
+  - email_value
+steps:
+  - index: 0
+    description: "navigate to {{url}}"
+    risk_level: low
+  - index: 1
+    description: "fill name field with {{name_value}}"
+    risk_level: medium
+  - index: 2
+    description: "fill email field with {{email_value}}"
+    risk_level: medium
+  - index: 3
+    description: "take screenshot of filled form"
+    risk_level: low

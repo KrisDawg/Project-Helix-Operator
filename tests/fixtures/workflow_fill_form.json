@@ -1,0 +1,6 @@
+[
+  {"index": 0, "description": "navigate to https://example.com/contact", "risk_level": "low"},
+  {"index": 1, "description": "fill name field with test value", "risk_level": "medium"},
+  {"index": 2, "description": "fill email field with test value", "risk_level": "medium"},
+  {"index": 3, "description": "take screenshot of filled form", "risk_level": "low"}
+]

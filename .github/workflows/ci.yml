@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "dev"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    name: Lint & Test
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Playwright browsers
+        run: playwright install chromium --with-deps
+
+      - name: Run tests
+        env:
+          # Planner LLM tests use plan_from_steps() — no API key needed.
+          # Set a dummy key so imports that read the env var don't fail.
+          OPENAI_API_KEY: "ci-placeholder-not-used"
+          HELIX_REQUIRE_APPROVAL: "true"
+        run: pytest --tb=short -q
+
+      - name: Run top-10 workflow regression slice
+        id: top10_regression
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: "ci-placeholder-not-used"
+          HELIX_REQUIRE_APPROVAL: "true"
+        run: pytest tests/test_workflows.py --tb=short -q
+
+      - name: Record top-10 regression PASS status
+        if: steps.top10_regression.outcome == 'success'
+        run: python -m src.metrics --record-top10-regression true --record-source ci
+
+      - name: Record top-10 regression FAIL status
+        if: steps.top10_regression.outcome != 'success'
+        run: python -m src.metrics --record-top10-regression false --record-source ci
+
+      - name: Enforce readiness gate
+        env:
+          OPENAI_API_KEY: "ci-placeholder-not-used"
+        run: python -m src.metrics --readiness --fail-on-not-ready
+
+  audit-bundle:
+    name: Audit Export Smoke Test
+    runs-on: windows-latest
+    needs: test
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Seed minimal action log
+        # Write one synthetic record so the export has something to bundle.
+        run: |
+          New-Item -ItemType Directory -Force -Path logs | Out-Null
+          '{"timestamp":"2026-01-01T00:00:00Z","actor":"ci","action":"seed","tool":"ci","risk_level":"low","result_code":"success","detail":"CI seed record","evidence_path":null,"metadata":{}}' | Out-File -FilePath logs/actions.jsonl -Encoding utf8
+
+      - name: Export audit bundle
+        env:
+          HELIX_AUDIT_SECRET: "ci-test-secret-not-production"
+        run: python -m src.audit export --out logs/audit/ci-test.zip
+
+      - name: Verify audit bundle
+        env:
+          HELIX_AUDIT_SECRET: "ci-test-secret-not-production"
+        run: python -m src.audit verify logs/audit/ci-test.zip

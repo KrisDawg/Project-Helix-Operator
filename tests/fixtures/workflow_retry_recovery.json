@@ -1,0 +1,5 @@
+[
+  {"index": 0, "description": "navigate to https://example.com", "risk_level": "low"},
+  {"index": 1, "description": "click primary action button", "risk_level": "low"},
+  {"index": 2, "description": "verify result heading text", "risk_level": "low"}
+]

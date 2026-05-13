@@ -1,0 +1,10 @@
+# Scheduled skill: daily metrics quality-gate check.
+# Runs check_quality_gates() every day at 09:00 UTC and fires a notification
+# if any violations are found.
+name: daily-metrics-check
+skill: generate-report
+enabled: true
+time_of_day: "09:00"   # UTC — runs once per day at this time
+variables:
+  format: markdown
+description: "Daily metrics quality-gate check. Fires a QUALITY_GATE_VIOLATION notification if gates trip."

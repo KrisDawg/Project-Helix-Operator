@@ -1,0 +1,7 @@
+name: memory-usefulness
+question: Does persistent task memory improve repeat performance?
+variants:
+  - no-memory
+  - short-memory-window
+  - persistent-structured-memory
+metric: rerun success rate and mean time to completion
