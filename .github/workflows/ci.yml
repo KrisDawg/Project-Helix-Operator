@@ -1,19 +1,24 @@
-name: CI
+﻿name: CI
 
 on:
   push:
-    branches: ["main", "dev"]
+    branches: ["main", "dev", "linux", "windows"]
   pull_request:
-    branches: ["main"]
+    branches: ["main", "linux", "windows"]
 
 jobs:
   test:
     name: Lint & Test
-    runs-on: windows-latest
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr python3-xlib
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -29,8 +34,6 @@ jobs:
 
       - name: Run tests
         env:
-          # Planner LLM tests use plan_from_steps() — no API key needed.
-          # Set a dummy key so imports that read the env var don't fail.
           OPENAI_API_KEY: "ci-placeholder-not-used"
           HELIX_REQUIRE_APPROVAL: "true"
         run: pytest --tb=short -q
@@ -58,12 +61,17 @@ jobs:
 
   audit-bundle:
     name: Audit Export Smoke Test
-    runs-on: windows-latest
+    runs-on: ubuntu-22.04
     needs: test
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr python3-xlib
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -75,10 +83,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Seed minimal action log
-        # Write one synthetic record so the export has something to bundle.
         run: |
-          New-Item -ItemType Directory -Force -Path logs | Out-Null
-          '{"timestamp":"2026-01-01T00:00:00Z","actor":"ci","action":"seed","tool":"ci","risk_level":"low","result_code":"success","detail":"CI seed record","evidence_path":null,"metadata":{}}' | Out-File -FilePath logs/actions.jsonl -Encoding utf8
+          mkdir -p logs
+          echo '{"timestamp":"2026-01-01T00:00:00Z","actor":"ci","action":"seed","tool":"ci","risk_level":"low","result_code":"success","detail":"CI seed record","evidence_path":null,"metadata":{}}' >> logs/actions.jsonl
 
       - name: Export audit bundle
         env:

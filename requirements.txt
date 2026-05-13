@@ -1,6 +1,6 @@
 playwright>=1.44.0
 pyautogui>=0.9.54
-pywinauto>=0.6.8
+# pywinauto is Windows-only; removed for Linux branch
 openai>=1.30.0
 python-dotenv>=1.0.0
 pydantic>=2.7.0

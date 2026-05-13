@@ -11,6 +11,7 @@ check by the caller.
 """
 from __future__ import annotations
 
+import sys
 import traceback
 from pathlib import Path
 
@@ -29,7 +30,22 @@ def focus_window(
     actor: str = "desktop-driver",
     evidence_dir: str = "logs/evidence",
 ) -> ActionResult:
-    """Bring a window matching *title* to the foreground."""
+    """Bring a window matching *title* to the foreground.
+
+    On Windows uses pywinauto (UIA backend).
+    On Linux/macOS returns a graceful FAILURE — callers should use the
+    browser driver or skip focus for headless environments.
+    """
+    if sys.platform != "win32":
+        return ActionResult(
+            actor=actor,
+            action=f"focus_window '{title}'",
+            tool=TOOL,
+            risk_level=RiskLevel.LOW,
+            result_code=ResultCode.FAILURE,
+            detail="focus_window is not supported on this platform (Windows only). "
+                   "Use browser_driver or skip window focus in headless environments.",
+        )
     try:
         import pywinauto  # type: ignore
         app = pywinauto.Desktop(backend="uia")
